@@ -12,6 +12,8 @@
 import numpy as np
 from scipy import ndimage as ndi
 
+OCTAVE_DOT_MIN = 0.15   # 高低音点的边长至少是数字高度的几分之几（见 measure_row 里的 big_dot）
+
 
 def ink_mask(rgb, thr=80):
     """和背景色明显不同的像素（背景色 = 出现最多的颜色，所以黄底、红字也能处理）。
@@ -175,6 +177,10 @@ def measure_row(m, top, bottom, prev_bottom, next_top, ch, stats=None, faint=Non
     if not cand:
         return []
     mh = float(np.median([c["h"] for c in cand]))
+    # 高低音点至少要有数字高度的 15%（按面积开方算边长）（12-24）：《76 马槽圣婴》一个 6 左上方有个 3×3 像素的扫描脏点（约 10%），
+    # 被当成高音点，盖过了模型读对的普通 6；真的高低音点 17% 以上。36 份谱子约 5000 个音试过：去掉的 20 个点全是假的
+    # （脏点、圆滑线断开的线头、照片噪点），没有误删真的；门槛提到 19% 就开始误删。反复记号的点更小，不用这个门槛
+    big_dot = lambda c: (c["w"] * c["h"]) ** 0.5 >= OCTAVE_DOT_MIN * mh
     digits = [c for c in cand if abs(c["h"] - mh) <= 0.12 * mh]
     wide_frac = float(np.mean([c["w"] > 1.0 * ch for c in digits])) if digits else 0.0   # 比字高还宽的"数字"块：几个数字被下划线连成一块（细淡扫描）
     narrow = [c["w"] for c in digits if c["w"] <= 0.85 * c["h"]]
@@ -291,12 +297,12 @@ def measure_row(m, top, bottom, prev_bottom, next_top, ch, stats=None, faint=Non
             line_rows = np.zeros(max(len(line_rows), len(rows_f)), bool)
             line_rows[:len(rows_f)] = rows_f
         below = [c for c in dots if db < c["cy"] < min(db + 1.1 * ch, next_top + 0.3 * ch)
-                 and abs(c["cx"] - d["cx"]) <= 0.3 * ch]
+                 and abs(c["cx"] - d["cx"]) <= 0.3 * ch and big_dot(c)]
         if not below:  # 点可能和下一行的歌词粘在一起，不是独立的小块：逐行看宽度再找一次
             last = int(np.nonzero(line_rows)[0].max()) + 1 if line_rows.any() else 0
             if strip_dot(m, int(d["cx"]), int(db) + last, next_top, ch):
                 below = [None]
-        above = [c for c in dots if dt - 0.6 * ch < c["cy"] < dt and d["x0"] - tol <= c["cx"] <= d["x1"] + tol]
+        above = [c for c in dots if dt - 0.6 * ch < c["cy"] < dt and d["x0"] - tol <= c["cx"] <= d["x1"] + tol and big_dot(c)]
         items.append((d["cx"], "note", dict(x=d["cx"], low=len(below), high=len(above), under=under, aug=0, dash=0)))
     for c in dots:
         near = min(digits, key=lambda d: abs(d["cx"] - c["cx"]))
