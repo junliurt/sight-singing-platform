@@ -23,9 +23,13 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: 装 ffmpeg（有几个单元测试要读写音频）
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
       - name: 装测试要用的包
-        # summary.py 开头 import openai（调 AI 写点评用），单元测试只读它的常量和小函数，也得装上才能导入；版本和服务器一致
-        run: python -m pip install pytest openai==3.29.0
+        # 单元测试会导入网站的程序（要 numpy、scipy、Pillow、FastAPI 等），所以照网站的 requirements.txt 装
+        # （12-24 修：以前只装 pytest 和 openai，11 月以后单元测试越来越多地用到 numpy，这个任务一直是红的）
+        run: python -m pip install pytest httpx -r 网站/requirements.txt
 
       - name: 跑单元测试
         # 只收集这一个文件：pytest 选测试之前会先把收集到的文件都 import 一遍，别的测试文件要 numpy、Playwright，这个任务没装
