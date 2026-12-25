@@ -1,0 +1,33 @@
+[Unit]
+Description=Singing website: vocal/accompaniment separation worker (BS-RoFormer on GPU)
+RequiresMountsFor=/data
+After=network.target singing-web.service
+
+[Service]
+User=singing
+Group=singing
+WorkingDirectory=/data/sep/worker
+Environment=HOME=/data/sep/worker/home
+Environment=SINGING_DATA=/data/singing/data
+Environment=SEP_MODEL_DIR=/data/sep/models/as
+Environment=SEP_TMP=/data/sep/worker/tmp
+Environment=PYTHONIOENCODING=utf-8
+Environment=HF_HOME=/data/sep/models/hf
+Environment=HF_HUB_OFFLINE=1
+Environment=NUMBA_CACHE_DIR=/data/sep/worker/home/.numba
+# 分离用的 Python 环境（audio-separator + torch CUDA），模型常驻显存约 2 GB
+ExecStart=/data/sep/venv-as/bin/python /data/sep/worker/sep_worker.py
+Restart=on-failure
+RestartSec=10
+MemoryMax=12G
+CPUQuota=400%
+TasksMax=4096
+Nice=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/data/singing/data /data/sep/worker
+
+[Install]
+WantedBy=multi-user.target

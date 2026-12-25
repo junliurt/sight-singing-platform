@@ -1,0 +1,342 @@
+/* 视唱网站的全部网页样式（2026-10-15 从 app.py 的 CSS 字符串搬出来）。
+   每一页由 app.py 的 page() 用 <link rel="stylesheet" href="/static/site.css?v=…"> 引用；
+   改了这个文件，复制到服务器的 static/ 里刷新就生效，不用重启网站（?v= 是文件的修改时间）。
+   PDF 报告的样式在 report_pdf.py 里，另是一套。 */
+:root{--bg:#f3f5fa;--card:#fff;--ink:#1f2433;--ink2:#4b5263;--muted:#8a90a0;--line:#e3e7ef;
+--accent:#4c6ef5;--accent-d:#3b5bdb;--accent-soft:#edf2ff;--good:#2b8a3e;--good-soft:#ebfbee;
+--bad:#c92a2a;--bad-soft:#fff5f5;--warn:#fff4e6;--warn-line:#ffd8a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;font-size:18px;
+font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Micro Hei",sans-serif}
+a{color:var(--accent-d)}
+.top{background:linear-gradient(135deg,#4c6ef5 0%,#7048e8 100%);color:#fff}
+.top .in{max-width:820px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.top a.brand{color:#fff;text-decoration:none;font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px;flex:none;border-radius:8px}
+/* 标志（10-22 改版）：蓝紫底白图案、外面一圈细白边（和同色的横条分开），44 像素（声波加高到和上半部分一样，图标跟着放大，"123"看起来和原来一样大）。首页只放标志（"视唱练习"下面大标题里有），别的页面标志旁边写"视唱练习" */
+.top .brand img{width:44px;height:44px;border-radius:11.5px;box-shadow:0 0 0 2px rgba(255,255,255,.85);flex:none}
+.top:not(.slim) .brand-t{display:none}
+.top a.brand:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.top.slim .in{padding:9px 16px}.top.slim a.brand{font-size:18px}
+.hero{max-width:820px;margin:0 auto;padding:6px 16px 34px;color:#fff}
+.hero h1{font-size:31.5px;margin:4px 0 2px;letter-spacing:1px}.hero p{margin:0;opacity:.9}
+.wrap{max-width:820px;margin:0 auto;padding:16px 16px 40px}
+.home .wrap{margin-top:-24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0;
+box-shadow:0 1px 2px rgba(31,36,51,.04),0 4px 14px rgba(31,36,51,.05)}
+.home .wrap>form>.card:first-child{margin-top:0}
+h1{font-size:24.5px;margin:8px 0 2px}h2{font-size:20px;color:var(--ink);margin:4px 0 10px}h3{font-size:18px;margin:14px 0 6px}
+.sub{color:var(--ink2);font-size:15.5px}
+label.t{display:block;font-weight:600;margin:16px 0 8px}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;
+display:flex;align-items:center;justify-content:center;font-size:17px}
+.step b{font-size:19px}.step .opt{color:var(--muted);font-size:15.5px;font-weight:400}
+select,input[type=text],input[type=number],textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;
+font-size:18px;background:#fff;font-family:inherit;color:var(--ink);transition:border-color .15s}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{font-family:Consolas,"Courier New",monospace;line-height:1.6;font-size:17px}
+button,.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:18px;
+cursor:pointer;text-decoration:none;margin:2px 0;font-family:inherit;transition:background .15s,transform .05s}
+button:hover,.btn:hover{background:var(--accent-d)}button:active{transform:translateY(1px)}
+.btn.fb-btn{display:inline-flex;align-items:center;gap:8px;background:var(--warn);color:#c2410c;border:2px solid #ff922b;font-size:19px;font-weight:700}.btn.fb-btn:hover{background:#ffe8cc}.btn.fb-btn svg{width:23px;height:23px;stroke-width:2.4}
+.btn.gray,button.gray{background:#edf0f5;color:var(--ink)}.btn.gray:hover,button.gray:hover{background:#e1e5ee}
+button.primary{width:100%;padding:16px;font-size:21.5px;font-weight:700;letter-spacing:2px;border-radius:14px;margin-top:6px;
+background:linear-gradient(135deg,#4c6ef5,#7048e8);box-shadow:0 6px 16px rgba(76,110,245,.35)}
+button.primary:hover{filter:brightness(1.06)}button.primary:disabled{opacity:.7;cursor:wait}
+.hint{font-size:14.5px;color:var(--muted);margin-top:8px}
+.notice{background:var(--accent-soft);border:1px solid #d0dbff;border-radius:12px;padding:11px 14px;font-size:15.5px;color:#2c3a6b;margin:8px 0}
+.notice.ok{background:var(--good-soft);border-color:#b2f2bb;color:var(--good)}
+.warnbox{background:var(--warn);border:1px solid var(--warn-line);border-radius:12px;padding:11px 14px;font-size:15.5px;margin:8px 0}
+.privacy{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;color:var(--muted);margin-top:14px}
+.privacy svg{flex:none;width:16px;height:16px;margin-top:3px}
+/* 表格（10-17 你从四种里选的 B）：清楚的网格——横线竖线都是颜色够深的实线；表头不加底色，下面一条深色线；太宽时表格里面左右滑动 */
+table{border-collapse:collapse;font-size:15.5px;margin:8px 0;display:block;max-width:100%;overflow-x:auto}
+th,td{padding:9px 22px 9px 14px;text-align:left;border:1px solid #bfb6a2}th{font-weight:700;color:var(--ink);white-space:nowrap;border-bottom:2px solid #3d4455}tbody tr:hover td{background:rgba(76,110,245,.06)}
+img{max-width:100%;border:1px solid var(--line);border-radius:10px;margin:6px 0}
+.status{font-size:20px;font-weight:700;display:flex;align-items:center;gap:12px}.err{color:var(--bad)}.ok{color:var(--good)}
+.spin{flex:none;width:26px;height:26px;border:3px solid #d0dbff;border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.report p{margin:6px 0}
+.summ strong{color:var(--accent-d)}.summ h2+p{font-size:18px}.summ ol{padding-left:22px}.summ li{margin:8px 0}
+.ov .verdict{font-size:21.5px;font-weight:700;line-height:1.5;margin:2px 0 14px}
+.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-bottom:6px}  /* 有几个框排几列（一般是音准、节奏两个） */
+.ov .next{background:#edf2ff;border-radius:12px;padding:10px 14px;margin-top:12px;line-height:1.7;font-size:16px}.ov .next b{display:block;color:var(--accent-d);margin-bottom:2px}
+.pro summary{cursor:pointer;font-size:20px;list-style:none;padding:2px 0 2px 38px;position:relative}.pro summary::-webkit-details-marker{display:none}
+/* 大一点的三角（10-19）：收起时朝右，展开时朝下 */
+.pro summary:before{content:"";position:absolute;left:6px;top:6px;width:0;height:0;border-left:17px solid var(--accent);border-top:11px solid transparent;border-bottom:11px solid transparent;transition:transform .15s}
+.pro[open] summary:before{transform:rotate(90deg)}
+.pro summary span{display:block;font-size:16px;color:var(--ink2);margin:2px 0 0}
+.pro:not([open]) summary span:after{content:"　· 点一下展开";color:var(--accent-d);font-weight:600}
+.pro .hint{font-size:16px;color:var(--ink);line-height:1.7}.pro .ctk span{font-size:16px}
+.ctk{display:flex;flex-wrap:wrap;gap:4px 16px}.ctk i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+/* 音高曲线：一整条左右滑动（app.py 的 curve_strip）。唱名标签那一列固定在左边；曲线图是白底 PNG，正片叠底让白底透出卡片的米黄色 */
+.ct-scroll{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+.ct-axis{position:sticky;left:0;z-index:2;flex:none;overflow:hidden;background:#f9f5ea;isolation:isolate;box-shadow:4px 0 6px -4px rgba(0,0,0,.18)}
+.ct-row{display:flex;flex:none;position:relative}
+.ct-bar{position:absolute;z-index:1;color:#007800;background:#f9f5ea;padding:0 6px 0 1px;line-height:1.2;white-space:nowrap;pointer-events:none}.ct-bar small{display:block}  /* 交界处被切掉的小节号，网页文字补上 */
+.ct-axis img,.ct img{display:block;max-width:none;border:0;border-radius:0;margin-top:0;margin-bottom:0;mix-blend-mode:multiply}
+/* 音高曲线（新）：浏览器现场画（static/curve.js）。左边唱名一列不动，右边整条曲线左右滑动 */
+.cv{display:flex;margin:6px 0 4px;position:relative}
+.cv-axis span.cv-sv{font-size:13px;font-weight:500;color:#868e96}
+.cv-st{position:absolute;left:58px;font-size:13px;color:#5c564a;pointer-events:none;white-space:nowrap}
+.cv-hz{flex:none;width:56px;position:relative;border-left:2px solid #868e96}
+.cv-hz span,.cv-hz b{position:absolute;left:11px;transform:translateY(-50%);font-size:14px;font-weight:500;line-height:1;color:#343a40;white-space:nowrap}
+.cv-hz b{font-weight:700;color:#343a40}
+.cv-hz span::before{content:"";position:absolute;left:-11px;top:50%;width:8px;margin-top:-1px;border-top:2px solid #343a40}
+.cv-axis{flex:none;width:50px;position:relative;border-right:1px solid #e3dccb}
+.cv-axis span{position:absolute;right:8px;transform:translateY(-50%);font-size:15px;font-weight:600;color:#3b4cca;line-height:1;white-space:nowrap}
+.cv-scroll{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}.cv-scroll::-webkit-scrollbar{display:none}  /* 10-30：滚动条不显示，下面用小节尺（.cv-nav） */
+.cv-nav{margin:8px 56px 12px 50px}.cv-nav-h{font-size:13px;color:#6c757d;text-align:center;margin-bottom:4px}
+.cv-nav-t{position:relative;height:30px;background:#fff;border:1px solid #ced4da;border-radius:6px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.cv-nav-in{position:absolute;left:10px;right:10px;top:0;bottom:0}.cv-nav-t i{position:absolute;top:0;height:7px;border-left:1px solid #adb5bd;pointer-events:none}.cv-nav-t span{position:absolute;top:9px;transform:translateX(-50%);font-size:11.5px;color:#495057;white-space:nowrap;pointer-events:none}
+.cv-win{position:absolute;top:-2px;bottom:-2px;min-width:12px;border:2.5px solid #1f2433;border-radius:6px;background:rgba(31,36,51,.07);cursor:grab;box-sizing:border-box}.cv-win:active{cursor:grabbing}  /* 小节尺（10-30）：白底刻度、深色方框，和填了颜色的小柱子分得开 */
+@media(max-width:480px){.cv-nav{margin:8px 4px 12px}}
+@supports not selector(::-webkit-scrollbar){.ct-scroll{scrollbar-color:#5c636a #e9ecef}}
+.ct-scroll::-webkit-scrollbar{height:22px}.ct-scroll::-webkit-scrollbar-track{background:#e9ecef;border-radius:11px}
+.ct-scroll::-webkit-scrollbar-thumb{background:#5c636a;border-radius:11px;border:4px solid #e9ecef}.cv-scroll::-webkit-scrollbar-thumb:hover,.ct-scroll::-webkit-scrollbar-thumb:hover{background:#343a40}
+.cv-drag{text-align:center;font-size:13.5px;color:#6c757d;margin:0 0 8px}  /* 曲线的滚动条：深灰细条、和小柱子隔开一点，下面写"左右拖动看整首"（10-28：原来浅灰，和灰色小柱子分不清；小柱子改成橙 / 蓝以后，滚动条用蓝色又和偏低的蓝柱子分不清，改深灰） */
+.cv-inner{position:relative}.cv-lead{font-size:15px;color:var(--ink2);margin:0 0 6px}.cv-how{margin-top:4px}  /* 音高曲线卡片（10-30，挪到谱子下面） */
+.cv-line{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#4c6ef5;display:none;pointer-events:none}
+.cv-line.demo{width:0;background:none;border-left:2px dashed #2f9e44}.cv-line.demo::after{content:attr(data-tag);position:absolute;top:31px;left:4px;font-size:12px;font-weight:700;color:#2f9e44;background:#fff;border:1px solid #b2f2bb;border-radius:4px;padding:0 4px;white-space:nowrap}
+.cv-line.faint{opacity:.4}.cv-hl{position:absolute;display:none;border:2.5px solid #2f9e44;border-radius:10px;box-shadow:0 0 0 3px rgba(47,158,68,.18);pointer-events:none;box-sizing:border-box}
+.cv-hl.flash{animation:cvflash 1.8s ease-out}@keyframes cvflash{0%{box-shadow:0 0 0 10px rgba(47,158,68,.45)}100%{box-shadow:0 0 0 3px rgba(47,158,68,.18)}}  /* 放示范时竖线绿色虚线、正在唱的音一圈绿边；点谱上的音闪一下（10-30） */
+.ctk i.bar{height:9px;border-radius:5px}
+.kb{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pro-card{background:#f9f5ea;border-color:#e4d9bd}.ap-h2{font-size:16px;margin:14px 0 4px;color:var(--ink)}
+.ap-h{font-size:17px;margin:18px 0 6px;color:var(--accent-d)}
+.ov .speed{font-size:14.5px;color:var(--muted);margin:0 0 14px}
+.tile{border-radius:14px;padding:12px 12px 10px;background:#ebfbee;border:1px solid #b2f2bb}
+.tile.warn{background:#fff9db;border-color:#ffe066}.tile.bad{background:#fff5f5;border-color:#ffc9c9}.tile.bad .tv{color:#e03131}.tile.note{background:#f1f3f5;border-color:#dee2e6}.tile.note .tv{color:#4b5263}
+.tile .tl{font-size:14.5px;color:var(--ink2)}.tile .tv{font-size:20px;font-weight:700;margin:2px 0;color:#2b8a3e}
+.tile.warn .tv{color:#e67700}.tile .tn{font-size:14px;color:var(--ink2);line-height:1.45}.tile .tn+.tn{margin-top:3px}.tile .tn.tw{color:#d9480f;font-weight:600}
+.ov h3{font-size:17px;margin:16px 0 8px;display:flex;align-items:center;gap:6px}
+.ov h3.hg:before{content:"✓";color:#fff;background:#2f9e44;border-radius:50%;width:20px;height:20px;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center}
+.ov h3.hi:before{content:"↑";color:#fff;background:#e8590c;border-radius:50%;width:20px;height:20px;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center}
+.ov ul,.ov ol{list-style:none;padding:0;margin:0}
+.ov li{padding:10px 12px;border-radius:12px;background:#f8f9fc;margin-bottom:8px;line-height:1.6}
+.ov li b{display:block;font-size:17.5px}.ov li em{font-style:normal;font-size:14px;color:#fff;background:#868e96;border-radius:6px;padding:1px 7px;margin:2px 0 4px;display:inline-block}
+.ov li span{display:block;color:var(--ink2);font-size:16px}.ov li span.tip{color:#1c3faa;margin-top:4px}
+.ov ol{counter-reset:n}.ov ol li{counter-increment:n;position:relative;padding-left:40px}
+.pl-bar label{max-width:100%}.pl-bar label>select{max-width:calc(100% - 4px);text-overflow:ellipsis}.pl-block{padding:4px 0 10px}.pl-block2{border-top:2px solid #a3adc4;padding-top:24px;margin-top:22px}.pl-title{font-size:15px;font-weight:700;color:var(--ink2);margin:2px 0 0}  /* 我的录音 / 示范 两块，中间一条线（10-21 虚线；11-03 你说太淡，改成 2 像素深灰实线；又说离上下太近，上下各留 20 多像素） */
+.sv-dlrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:8px 0 2px}.pl-btn.pl-dl{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;background:var(--accent);border:1.5px solid var(--accent);border-radius:10px;color:#fff;font-weight:600;font-size:17px;padding:7px 16px}.pl-btn.pl-dl:hover{background:var(--accent-d)}a.pl-btn.pl-dl{text-decoration:none}.pl-dl svg{color:#ffd43b}.pl-dl:disabled{opacity:.5}.sv-dlmsg{font-size:15px;color:var(--accent-d)}.sv-tip1{font-size:15.5px;color:var(--ink2);background:#eef2ff;border-radius:8px;padding:8px 12px;margin:8px 0 0;line-height:1.6}  /* 示范说明一行；下面一行"下载示范音频"（蓝底白字圆角矩形、黄色云朵，大小和"听我唱"一样）靠左，点了以后的提示在它右边（10-21） */
+.pl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0 4px;font-size:15.5px}
+.pl-bar select{width:auto;font-size:15.5px;-webkit-appearance:none;appearance:none}.pl-bar label:not(.pl-chk){display:inline-flex;align-items:center;max-width:100%;border:1.5px solid #868e96;border-radius:8px;background:#f1f3f5;color:#343a40;font-weight:600;padding-left:10px;overflow:hidden;white-space:nowrap}.pl-bar label:not(.pl-chk)>select{align-self:stretch;flex:1 1 auto;min-width:0;max-width:none;margin:0 0 0 10px;padding:7px 30px 7px 10px;border:0;border-left:1.5px solid #868e96;border-radius:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23212529' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;color:#212529;font-weight:600}.pl-bar label:not(.pl-chk):hover{border-color:#495057}.pl-bar label:not(.pl-chk):focus-within{border-color:var(--accent)}.pl-bar label.pl-voice{padding-left:0;background:#fff}.pl-bar label.pl-voice>select{margin-left:0;border-left:0}.pl-bar label:has(select:disabled){border-color:#dee2e6;color:#868e96}.pl-bar label>select:disabled{color:#868e96;font-weight:400;border-left-color:#dee2e6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23adb5bd' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.pl-bar .pl-chk{color:var(--ink2)}  /* 下拉框（10-23 第三轮，设计图在 设计/下拉框/）：名字和下拉框连成一个方角的填写栏——左边浅灰底写名字（深色粗字），右边白底是选项（深色粗字、深色小箭头），外面一圈灰边；鼠标停上去边变深，点开时变蓝。蓝色只给按钮，浅蓝底只给说明框。用不了的整栏变淡 */ .pl-chk{display:flex;align-items:center;gap:4px;color:var(--ink2)}
+.pl-chk input{width:auto;margin:0}
+.pl-btn{background:#fff;color:var(--accent-d);border:1.5px solid var(--accent);border-radius:999px;padding:7px 16px;font-size:17px;font-weight:600}
+.pl-btn:hover{background:#eef2ff}.pl-btn.on{background:var(--accent);color:#fff}.pl-btn.on:hover{background:var(--accent-d)}
+.pl-btn.small{padding:5px 12px;font-size:15px}.pl-seek{display:flex;align-items:center;gap:8px;margin:6px 0}.pl-seek input[type=range]{flex:1;min-width:120px;accent-color:var(--accent)}.pl-time{font-size:14px;color:var(--ink2);white-space:nowrap}.pl-now{font-size:15px;color:var(--accent-d);margin:4px 0}.pl-tip{font-size:14.5px;color:var(--muted);margin:4px 0}
+.sv-play{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ct{position:relative;flex:none;overflow:hidden}.ct-line{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#4c6ef5;display:none;pointer-events:none}
+.jp .mute,.jpt .mute{color:#adb5bd}.jp .mt{color:#adb5bd;font-size:11px;margin-right:4px}
+table.hist th,table.hist td{vertical-align:top}
+table.hist th{font-weight:700}table.hist td.up{color:#2b8a3e;font-weight:600}table.hist td.down{color:#d9480f;font-weight:600}
+.cmp-heads{display:flex;gap:16px;flex-wrap:wrap}.cmp-h{flex:1;min-width:220px;background:#f6f8fc;border-radius:10px;padding:10px 14px;line-height:1.7}.cmp-h .tl{font-size:13px;color:var(--muted)}
+.trend{margin:10px 0 18px}.trend b{display:block;margin-bottom:4px}
+.sv-howto{font-size:16.5px;color:var(--ink);background:var(--accent-soft);border:1px solid #c5d3ff;border-radius:10px;padding:10px 14px;margin:8px 0 10px;line-height:1.7}
+.sv-fix{font-size:15.5px;color:var(--ink2);background:#eef2ff;border-radius:8px;padding:8px 12px;margin:6px 0 8px;line-height:1.6}
+.sv-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}.sv-meta{font-weight:600;color:var(--ink2);font-size:18px;margin:12px 0 0}.sv-title{text-align:center;font-weight:700;font-size:24px;letter-spacing:.12em;color:var(--ink);border-top:2px solid #a3adc4;padding-top:22px;margin:26px 0 0}.sv-title+.sv-meta{margin-top:2px}  /* 谱名上面一条线，把上面的播放、下载和下面的简谱分开（11-03 你要的；和"我的录音 / 示范"之间那条一样：2 像素深灰实线，上下留 20 多像素） */
+.sv-head .btn{margin-left:auto}
+.ftabs{display:flex;gap:6px;border-bottom:1.5px solid var(--line);margin:4px 0 16px}
+.ftabs>*{position:relative;padding:10px 22px 11px;font-size:19px;font-weight:600;color:var(--ink2);text-decoration:none;border-radius:10px 10px 0 0}
+.ftabs a:hover{background:var(--accent-soft);color:var(--accent-d)}
+.ftabs .on{color:var(--accent-d)}.ftabs .on:after{content:"";position:absolute;left:10px;right:10px;bottom:-1.5px;height:3px;border-radius:2px;background:var(--accent-d)}
+.ftabs i{font-style:normal;font-size:14px;font-weight:500;color:var(--muted);margin-left:6px}.ftabs .on i{color:var(--accent-d)}
+
+.ov.pair h2{font-size:22px}.ov .pverdict{font-size:17.5px;font-weight:600;line-height:1.6;margin:2px 0 6px;color:var(--ink)}
+.ov.pair h3{font-size:15px;font-weight:700;margin:16px 0 6px}.ov.pair h3:before{color:#fff;border-radius:50%;width:18px;height:18px;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.ov.pair h3.pi{color:#d9480f}.ov.pair h3.pi:before{content:"!";background:#e8590c}
+.ov.pair h3.pb{color:#5c5f66}.ov.pair h3.pb:before{content:"=";background:#868e96}
+.ov.pair h3.pg{color:#2b8a3e}.ov.pair h3.pg:before{content:"✓";background:#2f9e44}
+.ov.pair li{font-size:16px;color:var(--ink2)}
+.ov.pair h3.pa{color:#c2255c}.ov.pair h3.pa:before{content:"↺";background:#d6336c}
+.ov .next.ready{background:#ebfbee}.ov .next.ready b{color:#2b8a3e}
+.tbl-wrap{overflow-x:auto;margin-top:12px}table.prog{font-size:14.5px;white-space:nowrap}table.prog tr.cur td{background:var(--accent-soft);font-weight:600}
+.cont{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cont a{display:flex;flex-direction:column;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:#fff}
+.cont a:hover{border-color:#c5d3ff;background:var(--accent-soft)}.cont.prevs{margin:0 0 14px;gap:4px 22px}.cont.prevs a,.cont.prevs a:hover{flex-direction:row;align-items:baseline;gap:6px;padding:2px 0;border:0;border-radius:0;background:none}.cont.prevs a b{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}.cont.prevs a:hover b{color:var(--accent-d)}.cont a span{font-size:13.5px;color:var(--muted)}.btn.small{padding:8px 14px;font-size:15.5px}
+.sv-box{margin:10px 0 4px;overflow:hidden}.sv-legend{font-size:15.5px;color:var(--ink2);margin:6px 0 8px}.sv-legend .lg-row{display:flex;flex-wrap:wrap;gap:6px 18px;margin:3px 0}
+.sv-legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.sv-legend b.pm{color:#e67700;font-weight:700;margin-right:5px}.sv-legend b.sp{color:#7048e8;font-weight:700;margin-right:5px}.sv-legend i.sq{border-radius:3px;background:#f3f0ff;border:1px solid #d0bfff}
+.sv-info{background:#f8f9fc;border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.7;margin-top:6px}.sv-tip{color:var(--muted)}
+.ed-meta{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:12px;font-size:15.5px}.ed-meta input,.ed-meta select{width:auto;padding:6px 8px;margin-left:4px}
+.ed-meta input[type=text]{width:12em}.ed-score{overflow:hidden;padding:6px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ed-warn{color:#c92a2a;font-size:14.5px;margin-top:8px}
+.ed-panel{background:#f8f9fc;border-radius:14px;padding:12px 14px;margin-top:12px}.ed-empty{color:var(--muted);font-size:15.5px;line-height:1.7}
+.ed-where{font-weight:700;margin-bottom:8px}.ed-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.ed-lab{width:4em;flex:none;font-size:14.5px;color:var(--muted)}.ed-oct{font-size:14.5px;min-width:3.5em;text-align:center}
+.ed-btn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 11px;font-size:15.5px;cursor:pointer;color:var(--ink)}
+.ed-btn.on{border-color:var(--accent);background:var(--accent);color:#fff}.ed-btn:hover{background:#eef2ff;color:var(--ink)}.ed-btn.on:hover{background:var(--accent-d);color:#fff}.ed-btn:disabled:hover{background:#fff}.ed-btn:disabled{opacity:.4;cursor:default}
+.ed-btn.danger{color:#c92a2a}
+@media(max-width:520px){.ed-lab{width:100%;margin-bottom:-2px}.ed-btn{padding:7px 10px}}.ed-msg{color:#c92a2a;font-size:15.5px;margin-top:10px}
+.ed-doubt{margin-bottom:12px}.ed-done{margin-top:12px;padding:12px 16px;border-radius:12px;background:#ebfbee;border:1px solid #8ce99a;color:#2b8a3e;font-size:15.5px;line-height:1.7}
+.ed-done ul{margin:4px 0 8px 1.2em;padding:0;color:#2f3a33}.ed-done-links{margin-top:6px}.ed-doubt .ed-btn{margin:6px 6px 0 0}
+.ed-actions{display:flex;align-items:center;gap:10px;margin-top:16px}.ed-orig{margin:10px 0}.ed-orig summary{cursor:pointer;color:var(--accent-d);font-weight:600}
+.ed-orig img{max-width:100%;margin-top:8px}
+.jp{display:flex;flex-wrap:wrap;row-gap:26px;font-size:23.5px;line-height:1.2;padding:18px 0 10px}
+.jp .bar{position:relative;display:inline-flex;align-items:flex-end;gap:7px;padding:0 10px;border-right:1.5px solid #343a40;white-space:nowrap}
+.jp .bar sup{position:absolute;left:4px;top:-17px;font-size:12.5px;color:var(--muted)}
+.jp .nt{position:relative;display:inline-block;min-width:.62em;text-align:center;padding-bottom:2px}
+.jp .u1{border-bottom:1.5px solid #343a40}.jp .u2{border-bottom:4.5px double #343a40}
+.jp .hi,.jp .lo{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.jp .hi{top:-7px}.jp .lo{bottom:-9px}.jp .u2 .lo{bottom:-12px}
+.jp .hi i,.jp .lo i{width:4px;height:4px;border-radius:50%;background:#343a40}
+.jp .dt,.jp .ln,.jp .rp{display:inline-block;color:#343a40}.jp .rp{font-weight:700}
+.fbq{font-weight:700;margin:14px 0 8px}.fbtip{font-weight:400;font-size:14.5px;color:var(--muted);margin-left:8px}
+.fbopts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fbopt{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;cursor:pointer;background:#fff;font-size:15.5px;transition:all .15s}
+.fbopt input{position:absolute;opacity:0;pointer-events:none}.fbopt .em{font-size:31.5px;line-height:1}
+.fbopt.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px rgba(76,110,245,.12)}
+#feedback textarea{font-family:inherit}
+#feedback .fb-ta{position:relative}#feedback .fb-ph{position:absolute;left:0;right:0;top:0;padding:11px 12px;border:1.5px solid transparent;font-size:17px;line-height:1.6;color:#9ca0a8;pointer-events:none}#feedback .fb-ph .kb{margin:0 3px}#feedback textarea:not(:placeholder-shown)+.fb-ph{display:none}
+.fbdone{background:#ebfbee;border:1px solid #b2f2bb;border-radius:12px;padding:10px 14px;font-size:15.5px;margin-bottom:6px}
+.ov ol li:before{content:counter(n);position:absolute;left:12px;top:11px;width:20px;height:20px;border-radius:50%;background:#ffe8cc;color:#d9480f;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+@media(max-width:480px){.tiles{gap:6px}.tile{padding:10px 8px}.tile .tv{font-size:18px}}
+code{background:#f1f3f8;padding:1px 5px;border-radius:4px}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;
+border:2px dashed #a5b4fc;background:var(--accent-soft);border-radius:16px;padding:26px 16px;cursor:pointer;transition:all .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:#e4eaff}
+.drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .ic{width:50px;height:50px;color:var(--accent)}
+.drop .big{font-size:19px;font-weight:700;color:var(--accent-d)}
+.drop .small{font-size:14.5px;color:var(--muted)}
+.drop .fname{display:none;font-size:15.5px;color:var(--good);font-weight:600;word-break:break-all}
+.drop.has{border-style:solid;border-color:#69db7c;background:var(--good-soft)}
+.drop.has .ic,.drop.has .big{color:var(--good)}.drop.has .fname{display:block}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{position:relative;display:block;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 12px 42px;cursor:pointer;background:#fff;transition:all .15s}
+.choice input{position:absolute;left:14px;top:16px;width:18px;height:18px;accent-color:var(--accent)}
+.choice b{display:block;font-size:17px}.choice span{font-size:14.5px;color:var(--muted)}
+.choice.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px rgba(76,110,245,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer;background:#fff;font-size:15.5px;transition:all .15s}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.sect{border-top:1px dashed var(--line);margin-top:18px;padding-top:2px}
+.foot{text-align:center;color:var(--muted);font-size:14.5px;margin-top:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.row2,.choices{grid-template-columns:1fr}.hero h1{font-size:27px}.card{padding:16px}}
+@media(min-width:601px){.choices.three{grid-template-columns:1fr 1fr 1fr}}  /* 11-01 加了第三张"只分离伴奏和人声"：电脑上一排三张，手机上照旧一张一行 */
+.sep-card audio{display:block;width:100%;margin:10px 0 2px}  /* 只分离伴奏和人声的结果页：伴奏、人声各一个播放器，下面是下载按钮（和"下载示范音频"一样） */
+.bars{font-size:14.5px;display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 0}.bars span{white-space:nowrap}
+.help td,.help th{font-size:14.5px}
+@media(hover:none){.drag{display:none}}
+.pwrap{display:flex;align-items:center;gap:12px;margin:16px 0 4px}
+.pbar{flex:1;height:14px;background:#e9ecf5;border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#4c6ef5,#7048e8);transition:width .9s ease}
+.pnum{flex:none;font-weight:700;color:var(--accent-d);min-width:46px;text-align:right}
+.howto{margin-top:10px;font-size:14.5px;color:var(--ink2)}.howto summary{cursor:pointer;color:var(--accent-d);font-weight:600}
+.howto p{margin:6px 0}
+.tiles.has-duo{column-gap:28px;row-gap:14px}.tiles.has-duo>.tile{grid-column:span 2}.tiles.has-duo>.tile.duo{grid-column:span 3}.tiles.has-duo>.tile.duo.one{grid-column:span 2}.tiles .tile.duo{background:none;border:0;padding:0;display:flex;flex-direction:column}.tiles.has-duo>.tile>.tl{text-align:center;font-weight:700;color:#1f2433;font-size:19px;margin:0 0 6px}.tile.duo .halves{display:flex;flex:1}.tile.duo .half{flex:1;min-width:0;border-radius:10px;padding:7px 10px 8px;background:#ebfbee;border:2px solid #69db7c}.tile.duo .half.warn{background:#fff9db;border-color:#fcc419}.tile.duo .half.bad{background:#fff5f5;border-color:#ff8787}.tile.duo .half.note{background:#f8f9fa;border-color:#adb5bd}.tile.duo .half:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}.tile.duo .half+.half{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-2px}.tile.duo .half .tl{font-size:17px;font-weight:700;color:#1f2433;text-align:center}.tile.duo .half .td{font-size:13px;color:#6c757d;line-height:1.4;margin:1px 0 2px}.tile.duo .half.ok .tv{color:#2b8a3e}.tile.duo .half.warn .tv{color:#e67700}.tile.duo .half.bad .tv{color:#e03131}.tile.duo .half.note .tv{color:#4b5263}  /* 音高：唱准 | 唱稳（10-28），比节奏宽一点（3 : 2） */
+@media(max-width:480px){.tiles.has-duo{grid-auto-flow:row;grid-template-columns:3fr 2fr;column-gap:14px}.tiles.has-duo>.tile,.tiles.has-duo>.tile.duo{grid-column:auto}.tiles.has-duo>.tile.note,.tiles.has-duo>.tile.duo.one.note{grid-column:1/-1}.tiles.has-duo>.tile.duo.one:not(.note){grid-column:auto}.tile.duo .half{padding:6px 6px 7px}}  /* 手机上灰色的那一框（唱了几遍等）换到第二行 */
+.tile.duo .half .tv{display:flex;align-items:baseline;justify-content:center;gap:3px;margin:4px 0 2px}.tile.duo .half .tv b{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.5px}.tile.duo .half .tv small{font-size:15px;font-weight:700}
+.tile.duo .half .sg{position:relative;display:flex;height:9px;margin:4px 2px 0}.tile.duo .half .sg i{display:block;height:9px}.tile.duo .half .sg i.r{flex:40;background:#ffc9c9;border-radius:4.5px 0 0 4.5px}.tile.duo .half .sg i.y{flex:40;background:#ffe066}.tile.duo .half .sg i.g{flex:20;background:#8ce99a;border-radius:0 4.5px 4.5px 0}  /* 10-30 加粗一半（6 → 9 像素） */
+.tile.duo .half .sg b{position:absolute;top:-4px;width:4px;height:17px;margin-left:-2px;background:#1f2433;border-radius:2px;box-shadow:0 0 0 1.5px #fff}
+.tile.duo .half .sgl{position:relative;height:15px;margin:0 2px;font-size:11px;color:#868e96}.tile.duo .half .sgl span{position:absolute;top:1px;transform:translateX(-50%)}
+.tile.duo .half .dls{margin-top:6px;padding-top:6px;border-top:1px solid rgba(31,36,51,.12)}.tile.duo .half .dl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.tile.duo .half .dl em{font-style:normal;font-weight:700;color:#e03131;white-space:nowrap}.tile.duo .half .dls .tn{font-size:14px;line-height:1.5}  /* 分数框（10-30）：大号分数、三色刻度条（红 | 黄 | 绿，标 85、95）、扣分像小账单 */
+@media(max-width:480px){.tiles.has-duo{grid-template-columns:1fr}.tile.duo .half .tv b{font-size:30px}.tiles.has-duo>.tile>.tl{font-size:18px}.tile.duo .half .tl{font-size:16.5px}}  /* 手机上音高、节奏各占一行（10-30：并排时一半只有 90 像素宽，扣分挤成一字一行） */
+.pts .ph{margin:10px 0 2px;color:var(--ink)}.pts .pk{margin:6px 0 4px;padding:7px 12px;background:var(--accent-soft);border-radius:8px;color:var(--ink2);font-size:15px;line-height:1.55}.pts .pk b{color:var(--ink)}.pts .pk .tip{display:block;margin-top:2px}.pts .pskip{margin:6px 0;color:var(--ink2)}.pts .spsum{margin:6px 0 2px;color:#6c757d;font-size:14px;line-height:1.55}.ov .pts ul{margin:2px 0 8px;padding-left:22px;list-style:disc}.ov .pts li{margin:2px 0;padding:0;background:none;border-radius:0;line-height:1.55}.ov .pts li span.pd{display:block;color:#6c757d;font-size:14px;line-height:1.5}.ov .pts li span.pp{display:inline;color:#d9480f;font-weight:600;margin-left:8px;white-space:nowrap;font-size:inherit}.pts .tip{color:var(--accent-d)}  /* 音准扣分明细（10-28，summary.points_html） */
+.wx{display:none;background:#fff4e6;border:1px solid #ffd8a8;border-radius:12px;padding:10px 14px;font-size:15.5px;margin-bottom:12px}
+/* 结果页最底下的"回首页"：导航，不是按钮（细分隔线下面居中一个浅灰圆角长条，深灰圆形徽标里一个向左箭头） */
+.home-nav{margin:28px 0 8px;padding:20px 0 4px;border-top:1px solid var(--line);text-align:center}
+.home-link{display:inline-flex;align-items:center;gap:14px;padding:8px 26px 8px 8px;background:#edf0f5;border:1px solid #d3d9e4;border-radius:999px;color:var(--ink);text-decoration:none;text-align:left;max-width:100%}
+.home-link:hover{background:#e1e6ef;border-color:#c3cad8}
+.home-ic{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#3d4455;color:#fff;flex:none}
+.home-ic svg{width:28px;height:28px}
+.home-t{display:flex;flex-direction:column;line-height:1.35}.home-t small{font-size:14.5px;color:var(--ink2)}.home-t b{font-size:18.5px}
+/* 选声部那一步（还差一步）：醒目的"分析还没开始"、大卡片选项、对照用的谱子 */
+.part-warn{font-size:17px;line-height:1.6;border-width:2px;border-color:#ffa94d;padding:13px 16px;margin:4px 0 14px}
+.part-opts{display:grid;gap:10px;margin:14px 0 6px}.part-opts .choice b{font-size:18px}
+.part-score{margin-top:16px}.part-score summary{cursor:pointer;color:var(--accent-d);font-size:15.5px}
+.part-score img{display:block;max-width:100%;max-height:520px;width:auto;margin:8px 0}
+/* 谱子选好后的小图（看得到才算真的选上了） */
+.drop .pv{display:block;max-width:100%;max-height:220px;border-radius:8px;margin-top:8px;border:1px solid #b2f2bb;background:#fff}
+/* 次要的数字（速度）：灰色 */
+.muted,th.muted{color:var(--muted)}
+/* 我的历史：保存历史链接 */
+.card.keep{border:2px solid #ffc078;background:#fff9f0}.card.keep h2{margin-top:0}
+.keep-link{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.keep-link input{flex:1;min-width:220px;font-family:monospace;font-size:14px}
+.keep-steps{margin:8px 0 6px;padding-left:22px;line-height:1.8}
+/* 管理员页：宽一些；标签按钮一行，太多就换行 */
+.wrap.wide{max-width:1240px}
+.adm-tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px}
+.adm-alerts{margin:10px 0}.adm-alerts div{border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15.5px;font-weight:600}.adm-alerts .bad{background:#fff5f5;border:1px solid #ff8787;color:#c92a2a}.adm-alerts .warn{background:#fff9db;border:1px solid #fcc419;color:#a35f00}.adm-ok{margin:8px 0;color:#2b8a3e;font-size:14.5px}  /* 管理员页顶上的提醒（10-30）：红色要马上看，黄色留意 */
+.adm-tab{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:15px;cursor:pointer;color:var(--ink)}
+.adm-tab small{margin-left:5px;color:var(--muted);font-size:12.5px}.adm-tab.on{background:var(--accent);border-color:var(--accent);color:#fff}.adm-tab.on small{color:#dbe4ff}
+.adm-sep{margin:0 4px 0 10px;color:var(--muted);font-size:14px}
+.adm-pane{display:none}.adm-pane.on{display:block}
+/* 管理员页电脑、手机都能看（11-03）：电脑上时间不拆行（名字可以折行：有的名字很长，不折行整张表就比页面宽），"练的歌"不挤成一字一行；手机、平板和窄窗口（900 像素以下）每张表一行一张卡片，每一项前面写列名（脚本从表头抄进 data-label） */
+.adm-pane table.hist td.t{white-space:nowrap}.adm-pane table.hist td.nm{min-width:5em}.adm-pane table.hist td.songs{min-width:10em}
+@media(min-width:901px){.adm-pane table.hist{display:table;width:100%}.adm-pane table.hist th,.adm-pane table.hist td{padding:8px 10px}}  /* 电脑上表格占满宽度、长内容在格子里折行（以前按内容撑开，"练的歌"一长，右边几列要横着滚才看得到；格子左右的空白也收窄，11 列原来光空白就占将近 400 像素） */
+@media(max-width:900px){.adm-pane table.hist{display:block;border:0;font-size:15px}.adm-pane table.hist tbody{display:block}.adm-pane table.hist tr:first-child{display:none}
+.adm-pane table.hist tr{display:block;border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 12px;background:#fff}
+.adm-pane table.hist td{display:flex;gap:10px;border:0;padding:3px 0;min-width:0!important;white-space:normal!important}
+.adm-pane table.hist td[data-label]::before{content:attr(data-label);flex:none;width:6.2em;color:var(--muted);font-size:13.5px;padding-top:2px}
+.adm-pane table.hist td:empty{display:none}}
+.adm-song h3{margin:0 0 8px;font-size:17px}.adm-song h3 span{margin-left:8px;font-size:14px;color:var(--muted);font-weight:400}
+.adm-name{margin:10px 0 4px}.adm-name input[type=text]{width:12em;display:inline-block;margin-left:6px}
+.adm-tab.warn{border-color:#ffa94d}.adm-tab.warn:not(.on){background:#fff4e6}
+/* 管理员页：AI 示范、伴奏分离不是练习（11-03）：换一种样子和上面的分析结果表分开——浅色底，标题前一个色块标签（AI 示范金色、伴奏分离青绿色；
+   金色压白字要看得清，用偏深的暗金），列表一行一格。11-03 第二轮：去掉左边的色带，AI 示范从紫色改成金色 */
+.adm-ops.on{position:sticky;bottom:10px;z-index:20;border:2px solid var(--accent);box-shadow:0 8px 28px rgba(31,36,51,.28)}.adm-ops .adm-cnt{margin-right:8px;color:var(--accent-d)}  /* 管理员页：勾了结果，"移给 / 删除"这一栏粘在屏幕底部（11-03） */
+.adm-extra{background:var(--xs)}.adm-extra.demo{--x:#a8790a;--xs:#fffaeb}.adm-extra.sep{--x:#0c8a6a;--xs:#effaf6}
+.adm-extra h3{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 10px;font-size:17px}
+.adm-extra .tag{background:var(--x);color:#fff;border-radius:6px;padding:2px 10px;font-size:14.5px;font-weight:700}
+.adm-extra h3 small{font-weight:400;color:var(--muted);font-size:14px}
+.adm-list{list-style:none;margin:0 0 12px;padding:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.adm-list li{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;padding:8px 12px;border-top:1px solid var(--line);font-size:15.5px}.adm-list li:first-child{border-top:0}.adm-list li:hover{background:var(--xs)}
+.adm-list .when{display:inline-flex;align-items:center;gap:8px;min-width:9em;color:var(--muted);font-variant-numeric:tabular-nums;cursor:pointer}.adm-list .when input{width:auto;margin:0}
+.adm-list a{color:var(--ink);text-decoration:none}.adm-list a:hover{color:var(--x);text-decoration:underline}.adm-extra .btn{background:var(--x)}.adm-extra .btn:hover{filter:brightness(.9)}
+.adm-tab.doubt:not(.on){border-color:#f76707;color:#d9480f;font-weight:700}   /* 谱子可能写错：有待看的时候醒目（10-27） */
+.adm-ops{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.adm-ops select{width:auto}
+/* 顶上紫色横条右边的"我的历史" */
+.top .top-me{margin-left:auto;color:#fff;text-decoration:none;font-size:15.5px;font-weight:600;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:5px 14px;white-space:nowrap}
+.top .top-me:hover{background:rgba(255,255,255,.15)}
+/* 语言切换（10-22）："我的历史"右边，比它淡一点、小一点 */
+.top .top-lang{margin-left:8px;color:#fff;text-decoration:none;font-size:14.5px;font-weight:600;border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.top .top-lang:hover{background:rgba(255,255,255,.15)}
+/* 我的历史：每首歌一张卡片 */
+.hist-song h2{margin:0 0 6px}.hist-song h2 span{margin-left:8px;font-size:15px;font-weight:400;color:var(--muted)}
+.hist-song .trend{margin:4px 0 10px}
+.cmp-bar.pinned{position:sticky;bottom:8px;z-index:3;box-shadow:0 4px 18px rgba(31,36,51,.15);border-color:#bac8ff}  /* 勾了以后才固定在屏幕底下 */
+/* 对 AI 的反馈（一半收起）：一行问题 + 三个小按钮 */
+.fb-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.fb-ask{font-size:18px}
+.fb-card .fbopts{display:flex;flex-wrap:wrap;gap:8px}
+.fb-card .fbopt{flex-direction:row;padding:7px 15px;border-radius:999px;gap:6px}.fb-card .fbopt .em{font-size:20px}
+.fb-card .fbdone{margin:12px 0 0}.fb-card .fbdone a{margin-left:8px}
+/* 结果页顶上的"下载 PDF 报告" */
+/* 结果页标题行：左边标题，右边"下载 PDF 报告"（手机上换到下一行） */
+.title-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px}.title-row h1{margin-right:auto}
+.pdf-btn{flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--accent);color:var(--accent-d);background:#fff;border-radius:999px;padding:6px 15px;font-size:15.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.pdf-btn:hover{background:var(--accent-soft)}.pdf-btn svg{width:18px;height:18px}
+.rt-key{color:#d9480f;font-size:12px;border:1px solid #ffc078;border-radius:4px;padding:0 3px;background:#fff4e6}
+button.pdf-btn{font-family:inherit;cursor:pointer}
+.sv-prog{height:6px;background:#d0dbff;border-radius:3px;margin-top:8px;overflow:hidden}.sv-prog i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width 1s linear}  /* 现做示范的进度条（10-23） */
+.sg-row{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}.sg-who{font-weight:600}.sg-score{margin-left:10px;font-weight:400;color:var(--ink2);font-size:14px}.sg-ev{margin:6px 0 8px 20px;padding:0;font-size:14.5px;color:var(--ink2)}.sg-ev li.pos{color:var(--good)}.sg-ev li.neg{color:#c92a2a}.sg-ops form{margin-right:6px}.sg-rej{margin-top:10px;font-size:14.5px;color:var(--ink2)}  /* 管理员页"可能是同一个人（请确认）"（10-23） */
+.ed-lyr{display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:14.5px;color:var(--ink2)}.ed-lyr input{width:6em;padding:5px 8px}.ed-lyr-bar input{width:min(28em,70vw)}  /* 编辑器：歌词输入（10-23） */
+.ed-ins{margin-top:12px}.ed-ins-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ed-ins-page{position:relative;margin:8px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;user-select:none}.ed-ins-page img{display:block;width:100%;height:auto}.ed-ins-line{position:absolute;left:0;right:0;border:1px dashed rgba(76,110,245,.35);cursor:pointer}.ed-ins-line.music{border:1.5px solid rgba(76,110,245,.7);background:rgba(76,110,245,.06)}.ed-ins-line:hover{background:rgba(76,110,245,.12)}.ed-ins-box{position:absolute;left:0;right:0;border:2.5px solid #f59f00;background:rgba(245,159,0,.14);pointer-events:none}.ed-ins-box.drag{border-style:dashed}  /* 编辑器：从原谱插入一行（10-23） */
+.sv-fit{margin:6px 0;padding:8px 12px;border-radius:8px;background:#fff4e6;color:#8a4b00;font-size:14.5px;line-height:1.6}.sv-fit .pl-btn{margin-left:6px}  /* "1"的高度对这个声音偏高 / 偏低的提示（10-24） */
+.cv-row{position:absolute;left:0;top:0;pointer-events:none}  /* 曲线上方那一行谱子（10-30：简谱组件 JianpuTimeRow 叠在曲线上，jianpu.js） */
+/* 打印用的样子（10-30：结果页 ?print=1，服务器用无界面浏览器存 PDF）：按钮、播放器、反馈都不要；曲线按纸宽分段往下排；谱子的一行、曲线的一段不切到两页 */
+body.print{background:#fff}
+body.print .wrap{max-width:none;padding:0}
+body.print .card{box-shadow:none;border:1px solid #e3dccb;break-inside:auto}
+body.print button,body.print a.btn,body.print .pl-block,body.print .pl-tip,body.print .sv-howto,body.print .sv-info,body.print .cv-lead,
+body.print .cv-nav,body.print .cv-line,body.print .cv-hl,body.print .ftabs,body.print .fb-card,body.print .home-nav,body.print .pdf-btn,body.print .wx{display:none!important}
+body.print details>summary{list-style:none;pointer-events:none}body.print details>summary::-webkit-details-marker{display:none}
+body.print .cv.cv-print{display:block}
+body.print .cv-seg{margin:0 0 16px;break-inside:avoid}
+body.print .cv-scroll{overflow:visible;flex:none}  /* 曲线多宽就占多宽，右边的 Hz 刻度紧贴着 */
+body.print .cv-axis span{font-size:11px}body.print .cv-hz span,body.print .cv-hz b{font-size:11px}  /* 打印时每个半音只有 12 像素，刻度的字小一点，3 和 4、7 和高1 不挤在一起 */
+body.print table{font-size:12.5px}body.print td,body.print th{padding:2px 7px}  /* 明细表印得紧一点 */
+body.print .jp-score svg,body.print table,body.print tr{break-inside:avoid}
+body.print h2,body.print h3,body.print h4{break-after:avoid}
+.tabs{display:flex;gap:6px;margin:14px 0 0;padding:0 10px}.tabs .tab{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 8px;cursor:pointer;border:1.5px solid var(--line);border-bottom:none;border-radius:14px 14px 0 0;background:#e6e9f4;color:var(--ink2);font-size:17px;line-height:1.3;transition:background .15s}.tabs .tab input{position:absolute;opacity:0;pointer-events:none}.tabs .tab:hover{background:#dfe4fb}.tabs .tab.on{background:var(--card);color:var(--accent-d);border-color:var(--accent);box-shadow:0 -2px 0 var(--accent) inset;position:relative;z-index:1;margin-bottom:-1.5px}.card.tabcard{margin-top:0;border-color:var(--accent);border-top-left-radius:0;border-top-right-radius:0;padding-top:14px;padding-bottom:14px}@media(max-width:600px){.tabs{padding:0 4px;gap:4px}.tabs .tab{font-size:15px;padding:8px 4px}}  /* 首页三个入口做成标签页（11-09）：选中的白底、蓝边，和下面那张卡片连成一体 */
+.pl-off,.pl-btn:disabled{opacity:.45;cursor:not-allowed}.pl-none{font-size:15px;color:var(--muted);margin-left:4px}  /* 示范页没有原声：这一块灰色（11-09） */
+
+/* 不是本人的录音（11-09）："我的历史"里注明 */
+.notself { color: #1c7ed6; font-weight: 600; }
+
+/* 管理员页"按功能"的标签（11-09）：青绿色边框，和"每个人"的标签分开 */
+.adm-tab.feat{border-color:#20c997}.adm-tab.feat:not(.on){background:#e6fcf5}
+/* 案例（11-09）：试过的例子放到网站上当案例 */
+.case-tag{display:inline-block;background:#e6fcf5;color:#087f5b;border:1px solid #63e6be;border-radius:6px;font-size:12.5px;line-height:1.5;padding:0 6px;margin-right:6px;vertical-align:1px}

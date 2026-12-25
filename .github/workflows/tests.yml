@@ -1,0 +1,57 @@
+# 持续集成（CI，2026-10-22）：每次推送到 GitHub，GitHub 的服务器自动跑测试，结果在仓库网页上每次提交旁边显示 ✅ / ❌。
+# 两个任务，同时跑：
+#   单元测试（测试/test_units.py）：不连网、不开浏览器，一两分钟；
+#   分析算法（测试/test_analysis.py）：按谱子合成"标准答案已知"的演唱，跑一遍 analyze_singing.py，看测得准不准，几分钟。
+# 端到端测试要访问线上网站和那两页数据、服务器检查要 SSH 钥匙，都不放进来，部署后在自己电脑上跑（见 AI_professor/09-测试手册.md）。
+name: 测试
+
+on:
+  push:                 # 每次推送
+  pull_request:         # 每次有人提合并请求
+  workflow_dispatch:    # 也可以在 GitHub 网页上手动点"Run workflow"
+
+jobs:
+  unit:
+    name: 单元测试
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取代码
+        uses: actions/checkout@v4
+
+      - name: 装 Python（和服务器一样是 3.13）
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: 装测试要用的包
+        # summary.py 开头 import openai（调 AI 写点评用），单元测试只读它的常量和小函数，也得装上才能导入；版本和服务器一致
+        run: python -m pip install pytest openai==3.29.0
+
+      - name: 跑单元测试
+        # 只收集这一个文件：pytest 选测试之前会先把收集到的文件都 import 一遍，别的测试文件要 numpy、Playwright，这个任务没装
+        # test_i18n.py 的单元部分也在这里跑（程序里每句 T("中文") 都有英文、占位一致）；端到端的（e2e，要浏览器连网站）不跑
+        run: python -m pytest 测试/test_units.py 测试/test_i18n.py -m "not e2e"
+
+  analysis:
+    name: 分析算法
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取代码
+        uses: actions/checkout@v4
+
+      - name: 装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: 装 ffmpeg（analyze_singing.py 用它读录音）
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: 装分析要用的包
+        # 和网站一样的 librosa 版本（网站/requirements.txt）
+        run: python -m pip install pytest numpy scipy librosa==0.11.0 soundfile pillow
+
+      - name: 合成演唱、跑分析、对答案
+        # 只收集这一个文件：pytest 选测试之前会先把收集到的文件都 import 一遍，test_units.py 要 openai，这个任务没装
+        # （10-22 第一次跑就因此失败——CI 抓到的第一个问题）
+        run: python -m pytest 测试/test_analysis.py

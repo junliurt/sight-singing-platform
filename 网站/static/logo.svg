@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- 视唱练习的标志（10-22 定稿，你选的 C0，声波再矮两成）：蓝紫渐变的圆角底板，白色图案。
+       上面是简谱的八分音符三连音"1 3 5"——上面一道弧线、弧线中间一个小"3"，下面一道线
+       （11-01 你要的：原来是"1 2 3"，换成真实的例子——一首 1=D、3/4 的诗歌第一小节的三连音，歌词"主，我愿象你"；旧版在 设计/标志/候选/E2_123_上线版.svg）；
+       下面是一整条声波（最高约 21，宽度和上面一样），里面三团对应唱出来的三个音（录音、分析录音）；16 根线、线宽 1.3、间隙 1.4（原来 22 根挤在一起，44 像素时糊成一团）。
+       网页上 44 像素，外面一圈细白边和同色的横条分开；首页只放标志，别的页面旁边写"视唱练习"。favicon.ico、apple-touch-icon.png 由它生成。
+       渐变用 userSpaceOnUse（按整个图标算）：默认按每个图形自己的外框算，水平线的外框没有高度，渐变画不出来 -->
+  <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop offset="0" stop-color="#3b5bdb"/><stop offset="1" stop-color="#6741d9"/></linearGradient></defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <text x="32" y="9.4" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="8.5" fill="#fff">3</text>
+  <path d="M12.5 13Q14 7.8 25.5 7.2M38.5 7.2Q50 7.8 51.5 13" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+  <text x="32.5" y="25.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17.5" fill="#fff" letter-spacing="3">135</text>
+  <path d="M13 29.6h38" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M11.75 43.56v5.89M14.45 40.88v11.23M17.15 37.41v18.19M19.85 41.42v10.17M22.55 43.63v5.73M25.25 44.59v3.81M27.95 42.73v7.54M30.65 38.55v15.90M33.35 40.15v12.69M36.05 42.09v8.83M38.75 44.72v3.56M41.45 44.02v4.96M44.15 40.52v11.95M46.85 36.75v19.49M49.55 40.96v11.08M52.25 43.66v5.69" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+</svg>

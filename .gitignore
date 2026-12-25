@@ -1,0 +1,12 @@
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 网站在本机试运行时的数据（分析结果、谱库、反馈等；服务器上在 /data/singing/data）
+网站/data/
+
+# 临时文件
+_tmp/
+*.tmp
+.DS_Store
+Thumbs.db

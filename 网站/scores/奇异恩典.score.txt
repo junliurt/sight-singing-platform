@@ -1,0 +1,38 @@
+# Amazing Grace 奇异恩典（曲调 New Britain 1829，英文词 John Newton 1779，公版）1=F 3/4，第一小节是弱起
+title: 奇异恩典 Amazing Grace
+key: F
+beats_per_bar: 3
+tempo: 80
+
+5_:1
+# 词1: A
+1:2 3:0.5( 1:0.5)
+# 词1: ma zing -
+3:2 2:1
+# 词1: grace, how
+1:2 6_:1
+# 词1: sweet the
+5_:2 5_:1
+# 词1: sound that
+1:2 3:0.5( 1:0.5)
+# 词1: saved a -
+3:2 2:1
+# 词1: wretch like
+5:3~
+# 词1: me!
+5:2 3:1
+# 词1: - I
+5:2 3:0.5( 1:0.5)
+# 词1: once was -
+3:2 2:1
+# 词1: lost, but
+1:2 6_:1
+# 词1: now am
+5_:2 5_:1
+# 词1: found, was
+1:2 3:0.5( 1:0.5)
+# 词1: blind but -
+3:2 2:1
+# 词1: now I
+1:3
+# 词1: see.

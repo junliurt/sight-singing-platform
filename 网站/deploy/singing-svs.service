@@ -1,0 +1,34 @@
+[Unit]
+Description=Singing website: AI demo voices worker (DiffSinger on CPU, SoulX-Singer on GPU)
+RequiresMountsFor=/data
+After=network.target singing-web.service
+
+[Service]
+User=singing
+Group=singing
+WorkingDirectory=/data/svs/worker
+Environment=HOME=/data/svs/worker/home
+Environment=SINGING_DATA=/data/singing/data
+Environment=SVS_ROOT=/data/svs
+Environment=WEB_DIR=/opt/singing/app/网站
+Environment=SVS_THREADS=6
+Environment=PYTHONIOENCODING=utf-8
+Environment=HF_HOME=/data/svs/worker/home/.cache/huggingface
+Environment=HF_HUB_OFFLINE=1
+# 用网站自己的 Python（有 numpy、soundfile、librosa）；DiffSinger 和 SoulX 各用各的环境，由程序里的路径调用
+ExecStart=/opt/singing/venv/bin/python /data/svs/worker/svs_worker.py
+Restart=on-failure
+RestartSec=10
+# 资源：一次只做一个示范；CPU 合成最多 6 核、低优先级；克隆用 GPU（显存约 5 GB，用完就释放）
+MemoryMax=20G
+CPUQuota=600%
+TasksMax=4096
+Nice=15
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/data/singing/data /data/svs/worker
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,30 @@
+# Twinkle, Twinkle, Little Star 小星星（法国民歌，英文词 Jane Taylor 1806，公版）1=C 4/4
+title: 小星星 Twinkle, Twinkle, Little Star
+key: C
+beats_per_bar: 4
+tempo: 90
+
+1:1 1:1 5:1 5:1
+# 词1: Twin kle twin kle
+6:1 6:1 5:2
+# 词1: lit tle star,
+4:1 4:1 3:1 3:1
+# 词1: how I won der
+2:1 2:1 1:2
+# 词1: what you are!
+5:1 5:1 4:1 4:1
+# 词1: Up a bove the
+3:1 3:1 2:2
+# 词1: world so high,
+5:1 5:1 4:1 4:1
+# 词1: like a dia mond
+3:1 3:1 2:2
+# 词1: in the sky.
+1:1 1:1 5:1 5:1
+# 词1: Twin kle twin kle
+6:1 6:1 5:2
+# 词1: lit tle star,
+4:1 4:1 3:1 3:1
+# 词1: how I won der
+2:1 2:1 1:2
+# 词1: what you are!

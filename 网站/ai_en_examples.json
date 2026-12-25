@@ -1,0 +1,59 @@
+{
+ "_说明": "给 Gemma 翻译 AI 评语时看的范例（10-22，Claude 翻译）。summary 来自测试专用页（自动测试身份，不是用户）；progress 是照真实格式编的，不是哪位用户的记录。ai_en.py 读它。",
+ "summary": {
+  "zh": {
+   "verdict": "音准几乎完美，调子稳，主要练一下节奏的均匀度。",
+   "good": [
+    {"title": "音准极佳，全程无跑调", "detail": "161个音里160个都唱准了，从头到尾调都很稳，连反复段回到开头时“1”的位置也找得很准。"},
+    {"title": "低音区控制稳定", "detail": "第20-24小节有很多低音（如低6、低5），虽然第20小节整体偏低，但其他低音段落如第22、23小节都唱得很稳，没有因为音低就发虚或跑调。"},
+    {"title": "长音保持有力", "detail": "结尾第25小节的“1”唱满了两拍，声音送得很完整；第8小节的附点长音“1·”也基本唱满了，没有提前断掉。"}
+   ],
+   "improve": [
+    {"title": "部分音符长短不均，节奏略抢", "where": "第1、3、7、10、14、17、23小节",
+     "detail": "这些小节里，有些四分音符唱得太短（只唱了约1/4拍），紧接着的音就唱长了。比如第1小节开头的“6”和“5”，第7小节的“1”和“低7”，听起来节奏有点“前紧后松”，不够均匀。",
+     "tip": "跟着节拍器慢速练习，心里数“1和2和”，确保每个四分音符占满一拍，不要抢拍。"},
+    {"title": "第20小节整体偏低", "where": "第20小节",
+     "detail": "这一小节的“低6低5 低6低5”整体比标准音低了不少，可能是因为低音区气息支撑不够，导致音高下沉。",
+     "tip": "在唱低音前深吸一口气，保持腹部支撑，想象声音是“立”起来的，而不是“掉”下去的。"}
+   ],
+   "next": "重点练习第1、7、10小节的节奏均匀性，用节拍器慢速唱，确保每个音时值准确；同时加强低音区的气息支撑，避免音高偏低。"
+  },
+  "en": {
+   "verdict": "Pitch is almost perfect and the key is steady; mainly work on keeping the rhythm even.",
+   "good": [
+    {"title": "Excellent pitch, no drifting at all", "detail": "160 of 161 notes were in tune and the key stayed steady from start to finish; even when you returned to the start of the repeat, you found the \"1\" accurately."},
+    {"title": "Steady control in the low range", "detail": "Bars 20–24 have many low notes (such as low 6 and low 5). Bar 20 was low overall, but the other low passages, such as bars 22 and 23, were steady and didn't go weak or off key."},
+    {"title": "Long notes well sustained", "detail": "The final \"1\" in bar 25 was held for its full two beats; the dotted long note \"1·\" in bar 8 was also held almost to its full length."}
+   ],
+   "improve": [
+    {"title": "Some note lengths uneven, rhythm slightly rushed", "where": "Bars 1, 3, 7, 10, 14, 17, 23",
+     "detail": "In these bars some quarter notes were too short (only about a quarter of a beat), and the next note was then too long. For example, \"6\" and \"5\" at the start of bar 1, and \"1\" and \"low 7\" in bar 7, sound rushed then dragged rather than even.",
+     "tip": "Practise slowly with a metronome, counting \"1 and 2 and\", so every quarter note fills a whole beat without rushing."},
+    {"title": "Bar 20 low overall", "where": "Bar 20",
+     "detail": "The \"low 6 low 5 low 6 low 5\" in this bar was quite a bit low overall, probably because there wasn't enough breath support in the low range, so the pitch sank.",
+     "tip": "Take a deep breath before the low notes, keep your support from the belly, and imagine the sound standing up rather than dropping down."}
+   ],
+   "next": "Focus on even rhythm in bars 1, 7 and 10, singing slowly with a metronome so every note has the right length; also strengthen your breath support in the low range so the pitch doesn't sink."
+  }
+ },
+ "progress": {
+  "zh": {
+   "verdict": "这是 3 次里最好的一次，第 6 小节“恩典”改对了。",
+   "trend": "唱准的音从 82% 升到 93%，调也越来越稳，速度和第一次差不多。",
+   "advice": "这一次已经够好了，可以交给老师了。",
+   "better": ["第 6 小节“恩典”的 5 6 这次唱准了。", "长音基本唱满了，不再像上次那样提前断掉。"],
+   "still": ["第 12 小节（第2遍）第 3 个音还是唱高了一点。"],
+   "again": [],
+   "new": ["第 15 小节“同在”的低5 以前没错过，这次唱低了。"]
+  },
+  "en": {
+   "verdict": "This is the best of your 3 tries; you fixed \"恩典\" in bar 6.",
+   "trend": "Notes in tune went up from 82% to 93%, the key is steadier each time, and the tempo is about the same as the first try.",
+   "advice": "This try is good enough; you can hand it in to the teacher.",
+   "better": ["The 5 6 on \"恩典\" in bar 6 was in tune this time.", "Long notes were mostly held for their full length, instead of being cut short like last time."],
+   "still": ["The 3rd note of bar 12 (2nd time) is still a little high."],
+   "again": [],
+   "new": ["The low 5 on \"同在\" in bar 15 had never been wrong before; this time it was low."]
+  }
+ }
+}

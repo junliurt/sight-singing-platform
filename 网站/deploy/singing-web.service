@@ -1,0 +1,42 @@
+[Unit]
+RequiresMountsFor=/data
+Description=Singing analysis website (sight-singing pitch/tempo/rhythm)
+After=network.target vllm-qwen.service vllm-gemma-fp8.service
+
+[Service]
+User=singing
+Group=singing
+WorkingDirectory=/opt/singing/app/网站
+Environment=SINGING_DATA=/data/singing/data
+Environment=SINGING_RETENTION_DAYS=0
+Environment=SINGING_SEP=1
+Environment=SEP_TIMEOUT=240
+Environment=PYTHONIOENCODING=utf-8
+Environment=NUMBA_CACHE_DIR=/data/singing/data/.numba
+# 网页上显示的时间（上传于、我的历史、练习记录）按北京时间；服务器本身是 UTC，不设的话慢 8 小时（10-19 发现）
+Environment=TZ=Asia/Shanghai
+# 识谱：本机 H200 上的两个模型（只在本机监听），每天最多识谱 300 次
+#   主模型 Qwen3.8-27B-FP8（vllm-qwen）：逐行识别、认标题和调号
+#   第二个模型 Gemma 4 31B（vllm-gemma）：复核主模型没把握的行
+Environment=OCR_BASE_URL=http://127.0.0.1:8101/v1
+Environment=OCR_MODEL=qwen3.8-27b-fp8
+Environment=OCR_SECOND_BASE_URL=http://127.0.0.1:8102/v1
+Environment=OCR_SECOND_MODEL=gemma-4-31b
+Environment=OCR_DAILY_LIMIT=300
+ExecStart=/opt/singing/venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 9998 --proxy-headers
+Restart=on-failure
+RestartSec=5
+# 资源限制：最多 6 GB 内存、8 个 CPU 核（同时分析 6 段录音）、低优先级（Nice=10，忙的时候 同机的其他服务 优先）
+MemoryMax=6G
+CPUQuota=800%
+TasksMax=1024
+Nice=10
+# 安全：只能写自己的数据目录
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/data/singing/data
+
+[Install]
+WantedBy=multi-user.target
